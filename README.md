@@ -24,7 +24,7 @@ Then ask your agent
 /cute-icon sidebar icons without faces, in #0F766E
 ```
 
-It plans the scene, draws it, looks at its own drawing frame by frame, and fixes what looks off. The rules it follows are in [`reference/drawing.md`](reference/drawing.md).
+It plans the scene, draws it, looks at its own drawing frame by frame, and fixes what looks off. The rules it follows are in [`drawing.md`](drawing.md).
 
 ## Keep talking to it
 
@@ -62,7 +62,7 @@ To play an icon when its button or card is hovered, put the class `cute` on the 
 </button>
 ```
 
-Their drawings are in [`examples`](examples) and [`library`](library). Run `npm run build` after a change, then open `dist/index.html` to see them.
+Their drawings are in [`icons`](icons). Run `npm run build` after a change, then open `dist/index.html` to see them.
 
 ## Licence
 

@@ -14,9 +14,9 @@ Draws icons that act out a short scene when someone hovers over them. Each one i
 
 ## Draw an icon
 
-1. **Read [reference/drawing.md](reference/drawing.md) in full.** It holds the rules for shape, colour and motion, and every helper. An icon drawn without it will look rough.
+1. **Read [drawing.md](drawing.md) in full.** It holds the rules for shape, colour and motion, and every helper. An icon drawn without it will look rough.
 
-2. **Read two or three drawings** that are close in shape or motion: [animals](examples/animals.mjs), [food](examples/food.mjs), [things](examples/things.mjs), [a mix](examples/cute.mjs), [everyday things with a face](examples/faces.mjs), or without one: [simple](examples/simple.mjs), [app](examples/app.mjs). They set the bar. Hundreds more are in `<skill>/library`, one file per subject: `ls <skill>/svg` lists every name, and `grep -rnE "^ +'?teapot'?:" <skill>/library <skill>/examples` finds a drawing. When the user names one, as in "the teapot example, but slower", copy that drawing with the constants it uses into the project file and change it there. Open `<skill>/svg` files or run `wall` on them to see how they look.
+2. **Read two or three drawings** that are close in shape or motion: [animals](icons/examples/animals.mjs), [food](icons/examples/food.mjs), [things](icons/examples/things.mjs), [a mix](icons/examples/cute.mjs), [everyday things with a face](icons/examples/faces.mjs), or without one: [simple](icons/examples/simple.mjs), [app](icons/examples/app.mjs). They set the bar. Hundreds more are in `<skill>/icons/library`, one file per subject: `ls <skill>/svg` lists every name, and `grep -rnE "^ +'?teapot'?:" <skill>/icons/library <skill>/icons/examples` finds a drawing. When the user names one, as in "the teapot example, but slower", copy that drawing with the constants it uses into the project file and change it there. Open `<skill>/svg` files or run `wall` on them to see how they look.
 
 3. **Decide the scene.** One sentence: what the real thing looks like and what it does. "A toaster shakes, then the toast pops up and lands." If the user gave only a name, choose the scene yourself. Do not ask.
 
@@ -40,9 +40,9 @@ Draws icons that act out a short scene when someone hovers over them. Each one i
 5. **Check it, then look at it.**
 
    ```bash
-   node <skill>/scripts/studio.mjs check cute-icons.mjs
-   node <skill>/scripts/studio.mjs wall cute-icons.mjs --out rest.png --zoom 3 --cols 4 --with penguin,boba
-   node <skill>/scripts/studio.mjs look cute-icons.mjs --out frames.png
+   node <skill>/src/studio.mjs check cute-icons.mjs
+   node <skill>/src/studio.mjs wall cute-icons.mjs --out rest.png --zoom 3 --cols 4 --with penguin,boba
+   node <skill>/src/studio.mjs look cute-icons.mjs --out frames.png
    ```
 
    `wall` shows each icon large and still, and `--with` puts finished examples beside yours to compare. `look` shows it frame by frame. Both need Chrome, or set `CHROME_PATH`. Open the pictures and go through the questions at the end of drawing.md. The first try is rarely good enough: expect two or three rounds. If a drawing is weak, draw it again from the start.
@@ -52,8 +52,8 @@ Draws icons that act out a short scene when someone hovers over them. Each one i
 6. **Save it**, then put it on the page.
 
    ```bash
-   node <skill>/scripts/studio.mjs save cute-icons.mjs src/icons
-   node <skill>/scripts/studio.mjs save cute-icons.mjs src/icons --react
+   node <skill>/src/studio.mjs save cute-icons.mjs src/icons
+   node <skill>/src/studio.mjs save cute-icons.mjs src/icons --react
    ```
 
 When drawing a group, view them side by side with `wall`. They should share the same weight and size, and each needs its own scene.
@@ -62,7 +62,7 @@ When drawing a group, view them side by side with `wall`. They should share the 
 
 Change the drawing in `cute-icons.mjs`, look again, and save with `--force`. Edit the icon in place and keep its name, so the page picks it up. Add a second one, such as `fox-awake`, only if the user wants both. Change what was asked and keep the rest as it was.
 
-- **The scene:** "two scoops", "let it melt", "asleep". Redraw the parts and let the face and the motion follow. Melting ice cream drips, and it is not happy about it. [ice-cream.mjs](examples/ice-cream.mjs) and [flower.mjs](examples/flower.mjs) each show one icon taken through such changes.
+- **The scene:** "two scoops", "let it melt", "asleep". Redraw the parts and let the face and the motion follow. Melting ice cream drips, and it is not happy about it. [ice-cream.mjs](icons/examples/ice-cream.mjs) and [flower.mjs](icons/examples/flower.mjs) each show one icon taken through such changes.
 - **The motion:** "higher", "slower", "calmer". Change the moments or the seconds. `check` may call a slow one long. Ignore that if slow was asked for.
 - **Colour:** "make it green" means the main colour in the drawing. Its darker partners follow. "All in our brand colour" means `--style mono=#…`. "Use our brand colour" with other colours kept means the main colour again.
 - **The finish:** add `--style` to `look`, `wall` and `save`.

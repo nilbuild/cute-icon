@@ -86,8 +86,8 @@ Use the drawn ones from the kit. They took many rounds to get right.
 - **Pointing hand:** `pointer(colour, x, y, size, turn)`, with `x y` at the fingertip. Put the tip on the middle of what it presses, and turn it about 190 to point down. Show it only while it presses.
 - **Gears:** `const [one, two] = cogs(x1, y1, teeth1, x2, y2, teeth2)` gives two paths whose teeth fit together. Turn them opposite ways, in the ratio of their teeth: 72 one way for 10 teeth is 120 the other way for 6.
 - **Switch:** the knob leaves the same gap at both ends and never slides past it.
-- **A tool that draws:** the line ends exactly at the tip in every frame. Give the tool and the line the same start and end moments, use `~l` on both, and move the tool as far as the line is long. Turn the tool around its tip, and write left to right. See `pencil` in `examples/faces.mjs`.
-- **Peeling corner:** the fold line moves and the flap moves twice as far. Never scale the flap. See `sticker` in `examples/cute.mjs`.
+- **A tool that draws:** the line ends exactly at the tip in every frame. Give the tool and the line the same start and end moments, use `~l` on both, and move the tool as far as the line is long. Turn the tool around its tip, and write left to right. See `pencil` in `icons/examples/faces.mjs`.
+- **Peeling corner:** the fold line moves and the flap moves twice as far. Never scale the flap. See `sticker` in `icons/examples/cute.mjs`.
 
 ## Faults that came up again and again
 
@@ -217,9 +217,9 @@ Every drawing can be saved in another finish with `--style`. The motion stays th
 ## Checking
 
 ```bash
-node scripts/studio.mjs check my-icons.mjs
-node scripts/studio.mjs look my-icons.mjs --out a.png
-node scripts/studio.mjs look my-icons.mjs --out b.png --dark
+node src/studio.mjs check my-icons.mjs
+node src/studio.mjs look my-icons.mjs --out a.png
+node src/studio.mjs look my-icons.mjs --out b.png --dark
 ```
 
 `look` prints the moment under each frame, so a fault can be traced to its place in the motion. Add `--frames 16` for a closer look. `check` only finds slips in the code and weak motion. It cannot see a bad drawing.
@@ -232,7 +232,7 @@ Open the pictures and look at every frame. Be hard on it:
 - In the middle frames, did a part come off, cross the face or show a cut edge?
 - Can you tell from the frames alone what is happening?
 - Are there three beats, and does something change at the payoff?
-- Does it look as finished as the ones in `examples`? See them together: `wall my-icons.mjs --with penguin,boba --zoom 3 --cols 4`.
+- Does it look as finished as the ones in `icons/examples`? See them together: `wall my-icons.mjs --with penguin,boba --zoom 3 --cols 4`.
 - Does a simple one still read at its real size? `wall my-icons.mjs --size 24`.
 
 If any answer is no, redraw it. Do not nudge a weak drawing.

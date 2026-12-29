@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { doubts, make, read, twins, wrap } from '../src/make.mjs';
-import { film } from '../src/film.mjs';
-import { component } from '../src/react.mjs';
-import { STYLES } from '../src/styles.mjs';
+import { doubts, make, read, twins, wrap } from './make.mjs';
+import { film } from './film.mjs';
+import { component } from './react.mjs';
+import { STYLES } from './styles.mjs';
 
 const words = process.argv.slice(2);
 const flag = (name, usual) => {
@@ -34,7 +34,7 @@ studio.mjs save <file> <folder> [names]      write each icon as an SVG file (--r
 --style line=#17151D                                  pale outline for a dark page of that colour
 
 names is a comma list such as mail,mail-simple
-The finished examples are in the examples folder`;
+The finished examples are in icons/examples`;
 
 const out = resolve(flag('out', 'icons.png'));
 const frames = +flag('frames', 8);
@@ -70,7 +70,7 @@ const examples = async () => {
   if (!beside) {
     return [];
   }
-  const root = new URL('../examples/', import.meta.url).pathname;
+  const root = new URL('../icons/examples/', import.meta.url).pathname;
   const files = readdirSync(root).filter((f) => f.endsWith('.mjs'));
   const all = new Map((await Promise.all(files.map((f) => read(root + f)))).flat());
   return beside.split(',').map((name) => {

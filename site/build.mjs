@@ -7,8 +7,8 @@ const base = process.argv.includes('--live') ? '/cute-icon/' : '';
 const files = ['cute', 'ice-cream', 'flower', 'animals', 'food', 'things', 'simple', 'app', 'faces', 'music'];
 const groups = ['animals', 'food', 'nature', 'people', 'places', 'transport'];
 const rank = (f) => (groups.findIndex((g) => f.startsWith(g)) + 1 || 99);
-const shelfFiles = readdirSync(`${root}library`).filter((f) => f.endsWith('.mjs')).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-const every = (await Promise.all([...files.map((f) => read(`${root}examples/${f}.mjs`)), ...shelfFiles.map((f) => read(`${root}library/${f}`))])).flat();
+const shelfFiles = readdirSync(`${root}icons/library`).filter((f) => f.endsWith('.mjs')).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+const every = (await Promise.all([...files.map((f) => read(`${root}icons/examples/${f}.mjs`)), ...shelfFiles.map((f) => read(`${root}icons/library/${f}`))])).flat();
 const drawn = new Map();
 every.forEach(([name, icon]) => {
   if (drawn.has(name)) {
