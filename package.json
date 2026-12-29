@@ -6,8 +6,8 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "build": "node src/build.mjs",
-    "site": "node src/build.mjs && node src/site.mjs"
+    "build": "node site/build.mjs",
+    "deploy": "node site/build.mjs --live && wrangler pages deploy dist --project-name cute-icon --branch main"
   },
   "homepage": "https://kamran.fyi/cute-icon"
 }

@@ -62,7 +62,7 @@ To play an icon when its button or card is hovered, put the class `cute` on the 
 </button>
 ```
 
-Their drawings are in [`examples`](examples) and [`library`](library). Run `npm run build` after a change, then open `index.html` to see them.
+Their drawings are in [`examples`](examples) and [`library`](library). Run `npm run build` after a change, then open `dist/index.html` to see them.
 
 ## Licence
 
