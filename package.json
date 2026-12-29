@@ -1,0 +1,13 @@
+{
+  "name": "cute-icon",
+  "version": "0.1.0",
+  "description": "A skill that draws animated SVG icons",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.mjs",
+    "site": "node src/build.mjs && node src/site.mjs"
+  },
+  "homepage": "https://kamran.fyi/cute-icon"
+}
